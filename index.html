@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Cognitive Twin Engine</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 40px;
+      max-width: 900px;
+      width: 100%;
+    }
+    h1 { color: #333; margin-top: 0; margin-bottom: 10px; font-size: 2.5rem; }
+    .subtitle { color: #666; margin-bottom: 30px; font-size: 1.1rem; }
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    button {
+      padding: 14px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: #667eea;
+      color: white;
+    }
+    button:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+    }
+    button:active { transform: translateY(0); }
+    button.danger {
+      background: #ef4444;
+      width: auto;
+      padding: 10px 16px;
+    }
+    button.danger:hover { background: #dc2626; }
+    .section {
+      background: #f8f9fa;
+      border-left: 4px solid #667eea;
+      padding: 24px;
+      margin-bottom: 24px;
+      border-radius: 8px;
+    }
+    .section h2 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      color: #333;
+      font-size: 1.4rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    textarea { resize: vertical; min-height: 100px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .card {
+      background: white;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .card:hover { border-color: #667eea; }
+    .item-header { display: grid; grid-template-columns: 1fr 120px; gap: 16px; margin-bottom: 12px; }
+    .option-badge { background: #667eea; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; }
+    .result-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 24px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+    .result-title { font-size: 1.8rem; margin: 0 0 16px; }
+    .result-item {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border-left: 4px solid rgba(255, 255, 255, 0.5);
+    }
+    .result-item strong { display: block; margin-bottom: 8px; font-size: 1.1rem; }
+    .result-item .stat { display: inline-block; margin-right: 16px; }
+    .empty-state { color: #999; font-style: italic; padding: 20px; text-align: center; }
+    .loading { color: #667eea; font-weight: bold; text-align: center; padding: 20px; }
+    .error { color: #ef4444; background: #fee; padding: 16px; border-radius: 8px; margin-bottom: 16px; }
+    .success { color: #059669; background: #ecfdf5; padding: 16px; border-radius: 8px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚙️ Cognitive Twin Engine</h1>
+    <p class="subtitle">Predict your decisions based on your personal history</p>
+
+    <div class="button-group">
+      <button onclick="loadSample()">📥 Load Sample Profile</button>
+      <button onclick="runPrediction()" style="background: #10b981;">🎯 Run Prediction</button>
+    </div>
+
+    <div id="message"></div>
+
+    <!-- SCENARIO SECTION -->
+    <div class="section">
+      <h2>📋 The Scenario</h2>
+      <label for="scenario">What decision are you facing?</label>
+      <textarea id="scenario" placeholder="Describe your decision scenario in detail...">Should I accept a job offer that pays 20% more but requires relocating?</textarea>
+      
+      <div class="grid-2">
+        <div>
+          <label for="runs">Simulation Runs</label>
+          <input id="runs" type="number" min="100" max="5000" step="100" value="1000" />
+        </div>
+        <div>
+          <label for="horizon">Time Horizon (months)</label>
+          <input id="horizon" type="number" min="1" max="60" value="12" />
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTIONS SECTION -->
+    <div class="section">
+      <h2>🎯 Options</h2>
+      <div id="optionsList"></div>
+      <button onclick="addOption()" style="width: 100%;">+ Add Option</button>
+    </div>
+
+    <!-- DECISION HISTORY SECTION -->
+    <div class="section">
+      <h2>📚 Decision History</h2>
+      <p style="color: #666; margin-top: 0;">Add past decisions to build your cognitive profile</p>
+      <div id="recordsList"></div>
+      <button onclick="addRecord()" style="width: 100%;">+ Add Decision Record</button>
+    </div>
+
+    <!-- TRAITS SECTION -->
+    <div class="section">
+      <h2>⚡ Your Traits</h2>
+      <div class="grid-2">
+        <div>
+          <h3 style="margin-top: 0;">Priorities</h3>
+          <div id="prioritiesList"></div>
+          <button onclick="addPriority()" style="width: 100%;">+ Add Priority</button>
+        </div>
+        <div>
+          <h3 style="margin-top: 0;">Biases</h3>
+          <div id="biasesList"></div>
+          <button onclick="addBias()" style="width: 100%;">+ Add Bias</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS SECTION -->
+    <div id="results"></div>
+  </div>
+
+  <script>
+    const optionsList = document.getElementById('optionsList');
+    const recordsList = document.getElementById('recordsList');
+    const prioritiesList = document.getElementById('prioritiesList');
+    const biasesList = document.getElementById('biasesList');
+    const resultsDiv = document.getElementById('results');
+    const messageDiv = document.getElementById('message');
+
+    function showMessage(text, type = 'info') {
+      const classes = {
+        'error': 'error',
+        'success': 'success',
+        'loading': 'loading',
+      };
+      messageDiv.className = classes[type] || '';
+      messageDiv.innerHTML = text;
+      if (type !== 'loading') setTimeout(() => { messageDiv.innerHTML = ''; }, 5000);
+    }
+
+    function addCard(container, html, onRemove = null) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = html;
+      container.appendChild(card);
+      const removeBtn = card.querySelector('[data-remove]');
+      if (removeBtn) {
+        removeBtn.addEventListener('click', () => {
+          card.remove();
+          if (onRemove) onRemove();
+        });
+      }
+      return card;
+    }
+
+    function addOption(data = {}) {
+      addCard(optionsList, `
+        <div class="item-header">
+          <div>
+            <label>Label</label>
+            <input class="option-label" value="${data.label || ''}" placeholder="e.g., Accept" />
+          </div>
+          <div>
+            <label>Risk</label>
+            <input class="option-risk" type="number" min="0" max="1" step="0.01" value="${data.risk ?? 0.5}" />
+          </div>
+        </div>
+        <label>Description</label>
+        <textarea class="option-desc" placeholder="What does this option entail?">${data.description || ''}</textarea>
+        <button class="danger" data-remove>🗑️ Remove</button>
+      `);
+    }
+
+    function addRecord(data = {}) {
+      addCard(recordsList, `
+        <label>Context</label>
+        <input class="record-context" value="${data.context || ''}" placeholder="What was the situation?" />
+        <label>Chosen Option</label>
+        <input class="record-choice" value="${data.chosen_option || ''}" placeholder="What did you choose?" />
+        <label>Outcome</label>
+        <textarea class="record-outcome" placeholder="What was the result?">${data.outcome || ''}</textarea>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div>
+            <label>Risk Tolerance (0-1)</label>
+            <input class="record-risk" type="number" min="0" max="1" step="0.01" value="${data.risk_tolerance ?? 0.5}" />
+          </div>
+          <div>
+            <label>Confidence (0-1)</label>
+            <input class="record-confidence" type="number" min="0" max="1" step="0.01" value="${data.confidence ?? 0.75}" />
+          </div>
+        </div>
+        <label>Emotional State</label>
+        <input class="record-emotion" value="${data.emotional_state || ''}" placeholder="How did you feel?" />
+        <button class="danger" data-remove>🗑️ Remove</button>
+      `);
+    }
+
+    function addPriority(data = {}) {
+      addCard(prioritiesList, `
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div>
+            <label>Priority</label>
+            <input class="trait-key" value="${data.key || ''}" placeholder="e.g., career" />
+          </div>
+          <div>
+            <label>Weight</label>
+            <input class="trait-value" type="number" min="0" max="1" step="0.01" value="${data.value ?? 0.5}" />
+          </div>
+        </div>
+        <button class="danger" data-remove style="margin-top: 8px;">🗑️ Remove</button>
+      `);
+    }
+
+    function addBias(data = {}) {
+      addCard(biasesList, `
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div>
+            <label>Bias</label>
+            <input class="trait-key" value="${data.key || ''}" placeholder="e.g., loss_aversion" />
+          </div>
+          <div>
+            <label>Weight</label>
+            <input class="trait-value" type="number" min="0" max="1" step="0.01" value="${data.value ?? 0.5}" />
+          </div>
+        </div>
+        <button class="danger" data-remove style="margin-top: 8px;">🗑️ Remove</button>
+      `);
+    }
+
+    function getOptions() {
+      return [...optionsList.querySelectorAll('.card')].map(card => ({
+        label: card.querySelector('.option-label').value.trim(),
+        description: card.querySelector('.option-desc').value.trim(),
+        risk: parseFloat(card.querySelector('.option-risk').value) || 0.0,
+      })).filter(o => o.label && o.description);
+    }
+
+    function getRecords() {
+      return [...recordsList.querySelectorAll('.card')].map(card => ({
+        context: card.querySelector('.record-context').value.trim(),
+        chosen_option: card.querySelector('.record-choice').value.trim(),
+        outcome: card.querySelector('.record-outcome').value.trim(),
+        risk_tolerance: parseFloat(card.querySelector('.record-risk').value) || 0.5,
+        confidence: parseFloat(card.querySelector('.record-confidence').value) || 0.75,
+        emotional_state: card.querySelector('.record-emotion').value.trim(),
+      })).filter(r => r.context && r.chosen_option && r.outcome);
+    }
+
+    function getTraits() {
+      return {
+        priorities: Object.fromEntries([...prioritiesList.querySelectorAll('.card')].map(c => [
+          c.querySelector('.trait-key').value.trim(),
+          parseFloat(c.querySelector('.trait-value').value) || 0.0,
+        ]).filter(([k]) => k)),
+        biases: Object.fromEntries([...biasesList.querySelectorAll('.card')].map(c => [
+          c.querySelector('.trait-key').value.trim(),
+          parseFloat(c.querySelector('.trait-value').value) || 0.0,
+        ]).filter(([k]) => k)),
+      };
+    }
+
+    async function runPrediction() {
+      const options = getOptions();
+      const records = getRecords();
+      const traits = getTraits();
+      const scenario = document.getElementById('scenario').value.trim();
+      const runs = parseInt(document.getElementById('runs').value) || 1000;
+      const horizon = parseInt(document.getElementById('horizon').value) || 12;
+
+      if (!scenario) { showMessage('❌ Describe the scenario first', 'error'); return; }
+      if (options.length < 2) { showMessage('❌ Add at least 2 options', 'error'); return; }
+      if (records.length < 1) { showMessage('❌ Add at least 1 decision record', 'error'); return; }
+
+      showMessage('⏳ Running simulation...', 'loading');
+      resultsDiv.innerHTML = '';
+
+      try {
+        const res = await fetch('/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ scenario, options, records, traits, runs, future_horizon_months: horizon }),
+        });
+        const data = await res.json();
+        if (!res.ok) { showMessage(`❌ ${data.detail}`, 'error'); return; }
+
+        showMessage('✅ Prediction complete!', 'success');
+        resultsDiv.innerHTML = `
+          <div class="result-card">
+            <div class="result-title">🎯 Recommendation</div>
+            <strong style="font-size: 1.4rem;">${data.recommended_choice}</strong>
+            <p>Confidence: <strong>${(data.confidence * 100).toFixed(1)}%</strong></p>
+            <p>${data.summary}</p>
+          </div>
+          <div class="result-card">
+            <div class="result-title">📊 Option Analysis</div>
+            ${data.probabilities.map(p => `
+              <div class="result-item">
+                <strong>${p.label}</strong>
+                <div class="stat">Probability: ${(p.probability * 100).toFixed(1)}%</div>
+                <div class="stat">Utility: ${(p.utility * 100).toFixed(0)}%</div>
+                <p style="margin-top: 8px;">${p.narrative}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } catch (err) {
+        showMessage(`❌ ${err.message}`, 'error');
+      }
+    }
+
+    async function loadSample() {
+      try {
+        const res = await fetch('/sample');
+        const sample = await res.json();
+        
+        document.getElementById('scenario').value = sample.scenario;
+        document.getElementById('runs').value = sample.runs || 1000;
+        document.getElementById('horizon').value = sample.future_horizon_months || 12;
+        optionsList.innerHTML = '';
+        recordsList.innerHTML = '';
+        prioritiesList.innerHTML = '';
+        biasesList.innerHTML = '';
+        
+        sample.options.forEach(o => addOption(o));
+        sample.records.forEach(r => addRecord(r));
+        Object.entries(sample.traits.priorities).forEach(([k, v]) => addPriority({ key: k, value: v }));
+        Object.entries(sample.traits.biases).forEach(([k, v]) => addBias({ key: k, value: v }));
+        
+        showMessage('✅ Sample profile loaded! Edit and run prediction.', 'success');
+      } catch (err) {
+        showMessage(`❌ Failed to load sample: ${err.message}`, 'error');
+      }
+    }
+
+    // Start with blank form - user can add fields or load sample
+    // Form starts empty for clean UX
+
+  </script>
+</body>
+</html>
