@@ -1,64 +1,218 @@
-# Cognitive Twin Engine
+# 🧠 Cognitive Twin Engine
 
-A polished decision prediction project that simulates a user’s likely choice using personal history, priorities, and probabilistic reasoning.
+### AI-Based Decision Simulation System
 
-## What it does
+> Predict your future decisions using your past behavior, psychology, and probabilistic modeling.
 
-- Accepts decision history, trait weights, and scenario options
-- Builds a behavior embedding from your past choices
-- Scores options by similarity, risk alignment, priority matching, and momentum
-- Uses Monte Carlo simulation for outcome probabilities
-- Returns a recommended choice, confidence, utility, and narrative
+---
 
-## Run locally
+## 🚀 Overview
 
-1. Create a virtual environment:
+**Cognitive Twin Engine** is an advanced AI system that simulates human decision-making.
+Instead of generating generic responses like a chatbot, it builds a **personalized cognitive model** and predicts what a user is most likely to do in a given situation.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+👉 This project combines **AI + NLP + Probabilistic Simulation** to create a digital twin of human thinking.
+
+---
+
+## 💡 Problem Statement
+
+Most AI systems today:
+
+* Give **generic advice**
+* Ignore **personal behavior patterns**
+* Lack **measurable decision insights**
+
+This project solves that by:
+✅ Modeling user-specific behavior
+✅ Simulating multiple possible futures
+✅ Providing **probability-based decision outcomes**
+
+---
+
+## 🧠 How It Works
+
+1. **Input User Profile**
+
+   * Past decisions
+   * Risk tolerance
+   * Emotional states
+   * Personal priorities & biases
+
+2. **Behavior Modeling**
+
+   * Converts inputs into structured cognitive features
+   * Builds a behavioral profile
+
+3. **Simulation Engine**
+
+   * Runs **Monte Carlo simulations** (1000+ iterations)
+   * Evaluates different decision paths
+
+4. **Prediction Output**
+
+   * Probability distribution of choices
+   * Confidence scores
+   * Insight into decision tendencies
+
+---
+
+## 🎯 Example Use Case
+
+**Scenario:**
+
+> Should I accept a job offer with higher salary but relocation?
+
+**Output:**
+
+* Accept Offer → **68% probability**
+* Reject Offer → **32% probability**
+
+👉 Based on:
+
+* Past risk-taking behavior
+* Career priorities
+* Emotional patterns
+
+---
+
+## 🧪 Core Features
+
+✔ Personalized decision prediction
+✔ Monte Carlo simulation engine
+✔ Behavioral modeling
+✔ Risk & confidence scoring
+✔ Modular FastAPI backend
+✔ Interactive UI
+
+---
+
+## 🧠 Technologies Used
+
+* **Python**
+* **FastAPI** (Backend API)
+* **NumPy / Pandas** (Data processing)
+* **NLP techniques** (text-based decision understanding)
+* **Monte Carlo Simulation** (probabilistic modeling)
+* **HTML/CSS/JS** (Frontend UI)
+
+---
+
+## 📂 Project Structure
+
+```
+cognitive-twin-engine/
+│
+├── src/
+│   ├── app.py          # FastAPI app
+│   ├── engine.py       # Simulation logic
+│   ├── models.py       # Data models
+│
+├── static/             # Frontend files
+│   └── index.html
+│
+├── tests/              # Unit tests
+├── requirements.txt
+├── README.md
+├── .gitignore
 ```
 
-2. Install dependencies:
+---
 
-```powershell
+## ⚙️ Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Sakshiku4321/cognitive_twin_engine.git
+cd cognitive_twin_engine
+```
+
+### 2. Create Virtual Environment
+
+```bash
+python -m venv venv
+venv\Scripts\activate   # Windows
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-3. Start the server:
+### 4. Run the Application
 
-```powershell
-uvicorn src.app:app --reload
+```bash
+python -m uvicorn src.app:app --reload
 ```
 
-4. Open the app:
+### 5. Open in Browser
 
-Visit `http://127.0.0.1:8000`
+```
+http://127.0.0.1:8000
+```
 
-## API endpoints
+---
 
-- `GET /` → demo website
-- `GET /sample` → sample input payload
-- `POST /predict` → decision prediction API
+## 📸 Demo
 
-## Project files
 
-- `src/app.py` — FastAPI backend and web routes
-- `src/engine.py` — decision embedding, scoring, and Monte Carlo simulation
-- `src/models.py` — request and response schema definitions
-- `static/index.html` — interactive demo web UI
-- `tests/test_engine.py` — engine validation test
 
-## Why this project is strong
+![App Screenshot](screenshot.png)
 
-- Not a generic chatbot: it models decisions and preferences
-- Uses math, probability, and history to make predictions
-- Outputs measurable metrics, not just vague recommendations
-- Includes a complete working demo website
 
-## Extending the project
+---
 
-- Add LLM reasoning for narrative explanations
-- Store user profiles and feedback in a database
-- Add multi-step plan simulation or “what-if” analysis
-- Use a vector database for richer historical embedding
+## 📊 Key Innovation
+
+Unlike traditional AI systems, this project:
+
+❌ Does NOT rely on generic responses
+✅ Uses **personal cognitive modeling**
+✅ Provides **quantifiable decision outcomes**
+✅ Combines **AI + probability theory**
+
+---
+
+## 🚀 Future Improvements
+
+* Deep learning-based behavior embeddings
+* Real-time adaptive learning
+* Multi-user cognitive comparison
+* Integration with LLMs for richer reasoning
+* Visualization dashboards (charts & graphs)
+
+---
+
+## 🎯 Applications
+
+* Career decision support
+* Financial decision simulation
+* Negotiation strategy prediction
+* Mental behavior analysis
+* Personalized AI assistants
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome!
+Feel free to fork this repo and submit a pull request.
+
+---
+
+## 📜 License
+
+This project is open-source and available under the MIT License.
+
+---
+
+## 👩‍💻 Author
+
+**Sakshi Kumari**
+📌 AI/ML Enthusiast | GenAI Developer
+
+---
+
+⭐ If you found this project interesting, give it a star on GitHub!
